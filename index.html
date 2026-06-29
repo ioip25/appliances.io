@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин бытовой техники "ТехноМаркет"</title>
+    
+    <!-- Встроенные CSS стили -->
+    <style>
+        /* Общие стили и переменные */
+        :root {
+            --primary-color: #007bff; /* Основной синий */
+            --secondary-color: #6c757d; /* Серый текст */
+            --accent-color: #28a745; /* Зеленый (для кнопок покупки) */
+            --text-color: #2d3748; /* Темно-серый */
+            --background-color: #f7fafc; /* Светлый фон страницы */
+            --card-background: #ffffff; /* Белый фон карточек */
+            --border-color: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2, h3, h4 {
+            color: #1a202c;
+            margin-bottom: 15px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Шапка сайта */
+        .header {
+            background-color: var(--card-background);
+            color: var(--text-color);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo a {
+            color: #1a202c;
+            text-decoration: none;
+        }
+
+        .logo a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav ul li {
+            margin-left: 20px;
+        }
+
+        .nav ul li a {
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav ul li a:hover {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* Главный баннер (Hero) */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1200&auto=format&fit=crop&q=60') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 120px 20px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 450px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.65); /* Затемнение фона */
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #e2e8f0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        section:nth-of-type(odd) {
+            background-color: var(--background-color);
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--card-background);
+        }
+
+        section h3 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h3::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Сетка товаров */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background-color: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px var(--shadow);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .product-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #1a202c;
+            min-height: 56px; /* Высота под заголовок в две строки */
+        }
+
+        .product-card .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .product-card .description {
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            flex-grow: 1; /* Описание растягивается, прижимая кнопку вниз */
+        }
+
+        .product-card .btn {
+            width: 100%;
+            background-color: var(--accent-color);
+        }
+
+        .product-card .btn:hover {
+            background-color: #218838;
+        }
+
+        /* Раздел "О нас" и "Контакты" */
+        .about p, .contact p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #4a5568;
+        }
+
+        .contact p strong {
+            color: #1a202c;
+        }
+
+        /* Футер (подвал) */
+        .footer {
+            background-color: #1a202c;
+            color: #a0aec0;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: auto;
+        }
+
+        /* Адаптивный дизайн (медиа-запросы) */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav ul li {
+                margin: 0 10px 10px 10px;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            section h3 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка с меню -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo"><a href="#">ТехноМаркет</a></h1>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#products">Товары</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Промо-блок (Hero) -->
+        <section class="hero">
+            <div class="container">
+                <h2>Добро пожаловать в ТехноМаркет!</h2>
+                <p>Ваш надежный партнер в мире умной и надежной бытовой техники.</p>
+                <a href="#products" class="btn">Перейти к каталогу</a>
+            </div>
+        </section>
+
+        <!-- Каталог товаров -->
+        <section id="products" class="products">
+            <div class="container">
+                <h3>Популярные товары</h3>
+                <div class="product-grid">
+                    
+                    <!-- Товар 1 -->
+                    <div class="product-card">
+                        <img src="https://www.lg.com/ru/images/refrigerators/md06073757/gallery/medium07.jpg" alt="Холодильник LG">
+                        <h4>Холодильник LG NoFrost</h4>
+                        <p class="price">45 990 ₽</p>
+                        <p class="description">Вместительный холодильник с системой Total NoFrost, инверторным компрессором и зоной свежести для овощей.</p>
+                        <button class="btn add-to-cart">Добавить в корзину</button>
+                    </div>
+
+                    <!-- Товар 2 -->
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&auto=format&fit=crop&q=80" alt="Стиральная машина">
+                        <h4>Стиральная машина Samsung EcoBubble</h4>
+                        <p class="price">32 500 ₽</p>
+                        <p class="description">Генерация пузырьков EcoBubble обеспечивает эффективную и бережную стирку даже при низких температурах воды.</p>
+                        <button class="btn add-to-cart">Добавить в корзину</button>
+                    </div>
+
+                    <!-- Товар 3 -->
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=400&auto=format&fit=crop&q=80" alt="Телевизор">
+                        <h4>Телевизор Sony 4K Smart TV</h4>
+                        <p class="price">78 990 ₽</p>
+                        <p class="description">Великолепное качество 4K Ultra HD изображения, глубина цвета HDR и удобный интерфейс Android TV.</p>
+                        <button class="btn add-to-cart">Добавить в корзину</button>
+                    </div>
+
+                    <!-- Товар 4 -->
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=400&auto=format&fit=crop&q=80" alt="Микроволновая печь">
+                        <h4>Микроволновая печь Bosch</h4>
+                        <p class="price">8 200 ₽</p>
+                        <p class="description">Компактная отдельно стоящая микроволновка с 5 уровнями мощности и встроенной функцией быстрого размораживания.</p>
+                        <button class="btn add-to-cart">Добавить в корзину</button>
+                    </div>
+
+                    <!-- Товар 5 -->
+                    <div class="product-card">
+                        <img src="https://cdn.mtscdn.ru/upload/images/robot-pylesos-xiaomi-robot-vacuum-s20-eu-1.png" alt="Робот-пылесос">
+                        <h4>Робот-пылесос Xiaomi Vacuum</h4>
+                        <p class="price">21 000 ₽</p>
+                        <p class="description">Умная лазерная навигация, сухая и влажная уборка, управление через мобильное приложение в реальном времени.</p>
+                        <button class="btn add-to-cart">Добавить в корзину</button>
+                    </div>
+
+                    <!-- Товар 6 -->
+                    <div class="product-card">
+                        <img src="https://main-cdn.sbermegamarket.ru/big1/hlr-system/-70/842/103/512/161/146/100028611668b0.jpg" alt="Кофемашина">
+                        <h4>Кофемашина De'Longhi</h4>
+                        <p class="price">29 500 ₽</p>
+                        <p class="description">Полностью автоматическая кофемашина с капучинатором. Начните свое утро с чашечки идеального эспрессо.</p>
+                        <button class="btn add-to-cart">Добавить в корзину</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- О нас -->
+        <section id="about" class="about">
+            <div class="container">
+                <h3>О нашей компании</h3>
+                <p>Сеть магазинов «ТехноМаркет» предлагает широкий ассортимент бытовой техники и электроники для дома от ведущих мировых брендов с 2012 года. Мы дорожим своей репутацией и предлагаем только сертифицированный товар с полноценной официальной гарантией.</p>
+                <p>Наша цель — облегчить бытовые задачи каждого клиента, помогая подобрать умных, долговечных и эргономичных помощников для кухни, уборки, стирки и ухода за домом по максимально доступным ценам.</p>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h3>Свяжитесь с нами</h3>
+                <p>У вас возникли вопросы или нужна консультация? Наша служба поддержки всегда на связи.</p>
+                <p><strong>Адрес шоурума:</strong> г. Москва, ул. Примерная, д. 42</p>
+                <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+                <p><strong>Электронная почта:</strong> support@tehnomarket-demo.ru</p>
+                <p><strong>Режим работы:</strong> Ежедневно с 09:00 до 21:00</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Магазин "ТехноМаркет". Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Встроенный JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Обработка клика по кнопке добавления в корзину
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    // Ищем название товара внутри карточки
+                    const productCard = e.target.closest('.product-card');
+                    const productName = productCard.querySelector('h4').innerText;
+                    
+                    // Показываем пользователю всплывающее уведомление
+                    alert(`Товар "${productName}" успешно добавлен в вашу корзину!`);
+                });
+            });
+
+            // Плавная прокрутка для всех якорных ссылок (в меню и на кнопке баннера)
+            const links = document.querySelectorAll('a[href^="#"]');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        // Рассчитываем высоту шапки, чтобы она не перекрывала заголовок секции
+                        const headerOffset = 80; 
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
